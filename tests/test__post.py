@@ -1,6 +1,8 @@
 from http import HTTPStatus
 import logging
 
+import pytest
+
 from models.post import PostPayload, PostResponse
 
 
@@ -69,3 +71,51 @@ def test__success__get_post(post_service):
 
     logging.info("4. Verify returned ID matches requested ID")
     assert post.id == post_id, f"Expected post ID {post_id}, actual {post.id}"
+
+
+@pytest.mark.parametrize("user_id", [1, 2])
+def test__success__filter_posts_by_user(post_service, user_id):
+    """
+    T03 Filter Posts by User
+    || Test Scenario ||
+    | 1. Request Posts filtered by User ID |
+    | 2. Verify response status code is 200 |
+    | 3. Verify response body is a list |
+    | 4. Verify all posts belong to the specified User ID |
+    """
+    logging.info(f"1. Request Posts filtered by User ID: {user_id}")
+    response = post_service.get_posts(user_id=user_id)
+
+    logging.info("2. Verify response status code is 200")
+    assert response.status_code == HTTPStatus.OK, f"Expected 200, actual {response.status_code}"
+
+    logging.info("3. Verify response body is a list")
+    posts_data = response.json()
+    assert isinstance(posts_data, list), "Expected response to be a list"
+    assert len(posts_data) > 0, "Expected non-empty list of posts"
+
+    logging.info(f"4. Verify all posts belong to the specified User ID: {user_id}")
+    for post_data in posts_data:
+        post = PostResponse.model_validate(post_data)
+        assert post.user_id == user_id, f"Expected user_id {user_id}, actual {post.user_id}"
+
+
+@pytest.mark.parametrize("invalid_id", [99999, 0])
+def test__failure__get_post_not_found(post_service, invalid_id):
+    """
+    T04 Get not existing Post
+    || Test Scenario ||
+    | 1. Request Post by not existing ID |
+    | 2. Verify response status code is 404 |
+    | 3. Verify response body is empty |
+    """
+    logging.info(f"1. Request Post by not existing ID: {invalid_id}")
+    response = post_service.get_post(post_id=invalid_id)
+
+    logging.info("2. Verify response status code is 404")
+    assert (
+        response.status_code == HTTPStatus.NOT_FOUND
+    ), f"Expected 404, actual {response.status_code}"
+
+    logging.info("3. Verify response body is empty")
+    assert response.json() == {}, f"Expected empty JSON, actual {response.json()}"
