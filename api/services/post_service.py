@@ -19,6 +19,13 @@ class PostService:
 
         return response
 
+    def get_posts(self, user_id: int, raise_for_status: bool = False) -> Response:
+        response = self.client.get("posts", params={"userId": user_id})
+        if raise_for_status:
+            response.raise_for_status()
+
+        return response
+
     def create_post(self, payload: PostInput, raise_for_status: bool = False) -> Response:
         if isinstance(payload, PostPayload):
             json_data = payload.model_dump(by_alias=True)
