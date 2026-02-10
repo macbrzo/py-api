@@ -1,6 +1,6 @@
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.6.4 # Use the latest version of Ruff
+    rev: v0.15.0 # Use the latest version of Ruff
     hooks:
       - id: ruff
         args: [--fix] # Auto-fix lint issues

@@ -28,23 +28,23 @@ def test__success__new_post(post_service):
     response = post_service.create_post(payload=payload)
 
     logging.info("3. Verify the response status code is 201")
-    assert (
-        response.status_code == HTTPStatus.CREATED
-    ), f"Expected 201, actual {response.status_code}"
+    assert response.status_code == HTTPStatus.CREATED, (
+        f"Expected 201, actual {response.status_code}"
+    )
 
     logging.info("4. Verify response body match expected by loading to pydantic model")
     response_data = PostResponse.model_validate(response.json())
     sent_data = payload.model_dump()
 
     logging.info("5. Verify sent data match received data")
-    assert sent_data == response_data.model_dump(
-        exclude={"id"}
-    ), f"Data mismatch! Sent: {sent_data}, Received: {response_data}"
+    assert sent_data == response_data.model_dump(exclude={"id"}), (
+        f"Data mismatch! Sent: {sent_data}, Received: {response_data}"
+    )
 
     logging.info("6. Verify created Post id equals 101")
-    assert (
-        response_data.id == 101
-    ), f"JSONPlaceholder should return ID 101 for new posts, actual {response_data.id}"
+    assert response_data.id == 101, (
+        f"JSONPlaceholder should return ID 101 for new posts, actual {response_data.id}"
+    )
     # NOTE: I would check if data was really created by geting post by id, becasue this is fake api
     # NOTE: resource will not be really updated on the server but it will be faked as if.
     # NOTE: https://jsonplaceholder.typicode.com/guide/
@@ -113,9 +113,9 @@ def test__failure__get_post_not_found(post_service, invalid_id):
     response = post_service.get_post(post_id=invalid_id)
 
     logging.info("2. Verify response status code is 404")
-    assert (
-        response.status_code == HTTPStatus.NOT_FOUND
-    ), f"Expected 404, actual {response.status_code}"
+    assert response.status_code == HTTPStatus.NOT_FOUND, (
+        f"Expected 404, actual {response.status_code}"
+    )
 
     logging.info("3. Verify response body is empty")
     assert response.json() == {}, f"Expected empty JSON, actual {response.json()}"
