@@ -1,4 +1,5 @@
 ## Py-api
+[![Code Quality (Lint & Format)](https://github.com/macbrzo/py-api/actions/workflows/code_quality.yml/badge.svg)](https://github.com/macbrzo/py-api/actions/workflows/code_quality.yml)
 
 ### Test Cases
 
