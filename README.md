@@ -54,7 +54,7 @@ uv sync
 ### Running Tests
 All commands are prefixed with uv run to ensure they use the project's environment.
 
-#### Run with on device emulation with browser visible:
+#### Run API tests:
 
 ```bash
 uv run pytest
